@@ -1,10 +1,10 @@
 [package]
-name = "byteorder-lite"
+name = "ai_byteorder_lite"
 version = "0.1.0"
-description = "Library for reading/writing numbers in big-endian and little-endian."
-documentation = "https://docs.rs/byteorder-lite"
-homepage = "https://github.com/image-rs/byteorder-lite"
-repository = "https://github.com/image-rs/byteorder-lite"
+description = "A no_std fork of byteorder-lite"
+documentation = "https://docs.rs/ai_byteorder_lite"
+homepage = "https://github.com/atom-planet-embrace/ai-byteorder-lite"
+repository = "https://github.com/atom-planet-embrace/ai-byteorder-lite"
 readme = "README.md"
 categories = ["encoding", "parsing", "no-std"]
 keywords = ["byte", "endian", "big-endian", "little-endian", "binary"]
