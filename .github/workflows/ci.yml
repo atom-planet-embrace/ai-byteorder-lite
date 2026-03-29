@@ -115,17 +115,17 @@ jobs:
       if: matrix.os == 'ubuntu-latest'
       run: lscpu
     - name: Build
-      run: ${{ env.CARGO }} build --verbose $TARGET
+      run: ${{ env.CARGO }} build --verbose --features std $TARGET
     - name: Build (no default)
       run: ${{ env.CARGO }} build --verbose $TARGET --no-default-features
     - name: Build docs
-      run: ${{ env.CARGO }} doc --verbose $TARGET
+      run: ${{ env.CARGO }} doc --verbose --features std $TARGET
 
     # Our dev dependencies evolve more rapidly than we'd like, so only run
     # tests when we aren't pinning the Rust version.
     - name: Tests
       if: matrix.build != 'pinned'
-      run: ${{ env.CARGO }} test --verbose $TARGET
+      run: ${{ env.CARGO }} test --verbose --features std $TARGET
 
     - name: Tests (no default, lib only)
       if: matrix.build != 'pinned'
@@ -133,11 +133,27 @@ jobs:
 
     - name: Compile benchmarks
       if: matrix.build == 'nightly'
-      run: cargo bench --verbose --no-run $TARGET
+      run: cargo bench --verbose --no-run --features std $TARGET
 
     - name: Compile benchmarks (no default)
       if: matrix.build == 'nightly'
       run: cargo bench --verbose --no-run --no-default-features $TARGET
+
+  no_std:
+    name: no_std
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+    - name: Install Rust
+      uses: dtolnay/rust-toolchain@master
+      with:
+        toolchain: stable
+        targets: thumbv7m-none-eabi
+    - name: Build for thumbv7m-none-eabi
+      run: cargo build --target thumbv7m-none-eabi --no-default-features
+    - name: Check default features
+      run: cargo check
 
   miri:
     runs-on: ubuntu-latest
@@ -151,7 +167,7 @@ jobs:
         toolchain: nightly
         components: miri
     - name: Run full test suite
-      run: cargo miri test --verbose
+      run: cargo miri test --verbose --features std
 
   rustfmt:
     runs-on: ubuntu-latest
