@@ -68,17 +68,15 @@ The standard numeric types provide built-in methods like `to_le_bytes` and
 
 #![forbid(unsafe_code)]
 #![deny(missing_docs)]
-#![cfg_attr(not(feature = "std"), no_std)]
+#![cfg_attr(not(test), no_std)]
 // When testing under miri, we disable tests that take too long. But this
 // provokes lots of dead code warnings. So we just squash them.
 #![cfg_attr(miri, allow(dead_code, unused_macros))]
 
 use core::{fmt::Debug, hash::Hash};
 
-#[cfg(feature = "std")]
 pub use crate::io::{ReadBytesExt, WriteBytesExt};
 
-#[cfg(feature = "std")]
 mod io;
 
 #[inline]

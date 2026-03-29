@@ -1,4 +1,4 @@
-use std::io::{self, Result};
+use no_std_io::io::{self, Result};
 
 use crate::ByteOrder;
 
